@@ -1159,6 +1159,22 @@ export function getModalStyles() {
         min-width: 100px;
       }
 
+      /* Keep short numeric choices on one row; wrap longer action labels when needed. */
+      #timestampModal .period-selector > .btn,
+      #keyGeneratorModal .radio-group > .btn {
+        flex: 1;
+        min-width: 0;
+      }
+
+      #qrDecodeModal .scan-options,
+      #restoreModal .backup-actions {
+        flex-wrap: wrap;
+      }
+
+      #restoreModal .backup-actions > .btn {
+        flex: 1 1 100px;
+      }
+
       .scanner-container {
         max-height: 250px;
         margin: 10px 0;
@@ -1911,9 +1927,9 @@ export function getModalStyles() {
 
     .import-progress-bar {
       width: 100%;
-      height: 10px;
+      height: var(--progress-height);
       background: var(--progress-bg);
-      border-radius: 999px;
+      border-radius: 0;
       overflow: hidden;
       margin-bottom: 10px;
     }
@@ -2121,13 +2137,17 @@ export function getModalStyles() {
 
     /* ==================== 设置模态框样式 ==================== */
 
-    .settings-modal-content {
+    .modal-content.settings-modal-content {
       max-width: var(--fab-modal-lg-max-width, 680px);
+      display: flex;
+      flex-direction: column;
+      /* Keep padding on the header/body; generic modal padding must not clip the scroll area. */
       padding: 0;
       overflow: hidden;
     }
 
     .settings-modal-content .modal-header {
+      flex-shrink: 0;
       padding: 20px 24px;
       border-bottom: 1px solid var(--border-primary);
       margin-bottom: 0;
@@ -2135,8 +2155,9 @@ export function getModalStyles() {
 
     .settings-layout {
       display: flex;
-      min-height: 400px;
-      max-height: calc(85vh - 70px);
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .settings-tabs {
@@ -2185,6 +2206,8 @@ export function getModalStyles() {
 
     .settings-content {
       flex: 1;
+      min-width: 0;
+      min-height: 0;
       overflow-y: auto;
       padding: 20px 24px;
     }
@@ -2217,6 +2240,27 @@ export function getModalStyles() {
       color: var(--text-tertiary);
       margin: 0 0 12px 0;
       line-height: 1.5;
+    }
+
+    .settings-about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .settings-about-credit a {
+      color: var(--text-link, var(--primary));
+    }
+
+    .settings-panel[data-panel="about"] a.btn {
+      display: inline-flex;
+      width: auto;
+      text-decoration: none;
+    }
+
+    #settingsAboutUpdate[hidden] {
+      display: none;
     }
 
     .settings-divider {
@@ -2438,6 +2482,39 @@ export function getModalStyles() {
       color: var(--error-color, #f44336);
     }
 
+    .settings-code-editor {
+      display: block;
+      width: 100%;
+      min-height: 260px;
+      box-sizing: border-box;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      tab-size: 2;
+    }
+
+    .settings-code-editor:focus {
+      outline: 2px solid var(--accent-color, #2196F3);
+      outline-offset: 1px;
+    }
+
+    .settings-code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .settings-code-actions [hidden] {
+      display: none;
+    }
+
     /* ========== P1.1 手机端 Bottom Sheet ========== */
     /* Modal 从屏幕底部滑入，贴底全宽展示（排除 confirm-dialog 等小对话框） */
     @media (max-width: 640px) {
@@ -2485,8 +2562,6 @@ export function getModalStyles() {
     @media (max-width: 600px) {
       .settings-layout {
         flex-direction: column;
-        min-height: auto;
-        max-height: calc(85vh - 70px);
       }
 
       .settings-tabs {
